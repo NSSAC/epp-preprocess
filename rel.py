@@ -1,13 +1,19 @@
 import pandas as pd
 import numpy as np
+import os
 
-nodes_df = pd.read_csv('addraddr_dedup/nodes.csv')
+if os.environ.get('SPRINT1_DATA') is None:
+    print("Please download and unarchive the sprint1-data tarball and run `export SPRINT1_DATA=/path/to/sprint1-data/")
+    exit()
+folder=os.path.join(os.environ['SPRINT1_DATA'], 'internal','epp')
+
+nodes_df = pd.read_csv('nodes.csv')
 print("AddrAddr nodes:", nodes_df.shape[0])
 
 
 ranked_names = []
 failed = []
-with open('/home/nmm2uy/ell-data/AddrAddr-vertexRAnks-Birnbaum.txt', 'r') as fin:
+with open(os.path.join(folder, 'AddrAddr-vertexRAnks-Birnbaum.txt'), 'r') as fin:
     for rank, name in enumerate(fin.readlines()):
         name = name.strip().split(' ')[1]
         ranked_names.append(name)
@@ -29,5 +35,5 @@ max_val = nodes_df['rank'].max()
 min_val = nodes_df['rank'].min()
 nodes_df['rel_centrality'] = 1-(((max_val)-(nodes_df['rank']))/(max_val-1))
 assert nodes_df.sort_values(by=['rel_centrality', 'node_id'])['node_id'].equals(nodes_df.sort_values(by=['rank', 'node_id'])['node_id'])
-nodes_df[['node_id', 'rel_centrality', 'rank']].rename(columns={'rank':'rel_rank'}).to_csv('~/ell-data/addraddr_dedup/rel_cen.csv', index = False)
+nodes_df[['node_id', 'rel_centrality', 'rank']].rename(columns={'rank':'rel_rank'}).to_csv('rel_cen.csv', index = False)
  

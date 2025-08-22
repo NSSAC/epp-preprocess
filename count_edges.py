@@ -13,4 +13,4 @@ for edges_df, pref in [(edges, 'dup_'), (edges_dedup, 'dedup_')]:
     nodes_df[pref+'out'] = out_count
     nodes_df[pref+'total'] = total_count
 
-nodes_df.drop(columns=['index']).reset_index().to_csv('addraddr_dedup/nodes_degree_dup.csv', index=False)
+nodes_df.drop(columns=['index']).reset_index().to_csv('nodes_degree_dup.csv', index=False)
