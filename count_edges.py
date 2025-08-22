@@ -1,6 +1,6 @@
 
 import pandas as pd
-addr = pd.read_csv('AddrAddr_edgelist.csv')
+addr = pd.read_csv('raw/AddrAddr_edgelist.csv')
 edges = addr.reset_index().rename(columns={'input_address':'source_id', 'output_address':'target_id', 'index':'edge_id'})
 edges_dedup = edges.drop_duplicates(subset=['source_id', 'target_id'], ignore_index=True)
 nodes = pd.concat([edges['source_id'], edges['target_id']], axis=0).unique()
